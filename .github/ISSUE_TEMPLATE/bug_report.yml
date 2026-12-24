@@ -6,7 +6,7 @@ body:
       value: |
         Do not include passwords, tokens, signatures, email addresses, serial
         numbers, DSNs or unredacted API responses. Review logs before posting.
-        Only DL-heater devices are currently supported.
+        Only DL-heater and DL-heaterEvo devices are currently supported.
   - type: input
     id: versions
     attributes:

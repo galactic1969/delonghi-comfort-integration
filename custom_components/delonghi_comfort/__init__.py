@@ -63,12 +63,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     unsupported_count = len(devices) - len(supported_devices)
     if unsupported_count:
         _LOGGER.warning(
-            "Skipping %s unsupported De'Longhi device(s); only DL-heater is supported",
+            "Skipping %s unsupported De'Longhi device(s); only DL-heater and DL-heaterEvo are supported",
             unsupported_count,
         )
     if not supported_devices:
         raise ConfigEntryError(
-            "No supported De'Longhi devices found; only DL-heater is supported"
+            "No supported De'Longhi devices found; only DL-heater and DL-heaterEvo are supported"
         )
 
     # Create coordinators for each device

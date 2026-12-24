@@ -12,6 +12,7 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 
 from .api import DeLonghiAPI, DeLonghiAuthenticationError, DeLonghiError
 from .const import CONF_SCAN_INTERVAL, DOMAIN, SCAN_INTERVAL
+from .models import MODEL_PROFILES
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -60,6 +61,7 @@ class DeLonghiCoordinator(DataUpdateCoordinator[dict[str, Any]]):
         )
         self.api = api
         self.dsn = dsn
+        self.profile = MODEL_PROFILES[device_info["oem_model"]]
         self.device_name = device_info.get("product_name", f"De'Longhi {dsn}")
         self.device_model = device_info.get("model", "Unknown")
         self.device_version = device_info.get("sw_version")

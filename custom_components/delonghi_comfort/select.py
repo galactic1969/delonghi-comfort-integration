@@ -23,6 +23,7 @@ async def async_setup_entry(
     async_add_entities(
         HeaterBrightness(coordinator=coordinator)
         for coordinator in data["heater_coordinators"]
+        if coordinator.profile.extended_controls
     )
 
 

@@ -29,6 +29,10 @@ Home Assistant 上の表示名はいずれも **De'Longhi Comfort** ですが、
 
 ## 機能と制限
 
+- `DL-heaterEvo`（IDH15WIFI-AB）は、暖房・停止、設定温度、室温、エコモード、
+  チャイルドロックに対応します。プリセット、出力上限、画面の明るさには未対応です。
+  温度の単位が摂氏のときだけ、設定温度を変更できます。以下の `DL-heater` の説明に
+  あるプリセット、出力、明るさは適用されません。
 - 対応する `DL-heater` を操作できます。暖房・停止、10～28℃の設定（0.5℃刻み）、
   プリセット、出力上限、室温、画面の明るさ、エコモード、チャイルドロックに対応します。
 - 英語・日本語表示に対応します。更新間隔は **5～300秒**で設定でき、
@@ -49,7 +53,7 @@ Home Assistant に組み込まれている **Marketplace** のカスタムリポ
 インストールできます。
 
 1. **Marketplace > インテグレーション**を開き、**カスタムリポジトリ**を選択します。
-2. `https://github.com/sayurin/delonghi-comfort-integration` を
+2. `https://github.com/galactic1969/delonghi-comfort-integration` を
    **Integration** として追加します。
 3. **De'Longhi Comfort** をインストールし、必要に応じて Home Assistant を再起動します。
 4. **設定 > デバイスとサービス > インテグレーションを追加**から

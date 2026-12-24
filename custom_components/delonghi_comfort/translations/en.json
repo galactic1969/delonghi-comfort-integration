@@ -23,7 +23,7 @@
       "cannot_connect": "Failed to connect to De'Longhi servers",
       "no_devices": "No devices found on your account",
       "unexpected_response": "De'Longhi returned an unexpected response. Check for an integration update.",
-      "unsupported_devices": "No supported devices found. Only DL-heater devices are currently supported."
+      "unsupported_devices": "No supported devices found. Only DL-heater and DL-heaterEvo devices are currently supported."
     },
     "abort": {
       "already_configured": "Account is already configured",

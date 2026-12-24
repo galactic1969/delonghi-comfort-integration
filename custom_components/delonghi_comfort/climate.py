@@ -27,7 +27,11 @@ async def async_setup_entry(
     """Set up De'Longhi heater climate entities."""
     data = hass.data[DOMAIN][config_entry.entry_id]
     async_add_entities(
-        DeLonghiHeater(coordinator=coordinator)
+        (
+            DeLonghiHeater
+            if coordinator.profile.extended_controls
+            else DeLonghiBasicHeater
+        )(coordinator=coordinator)
         for coordinator in data["heater_coordinators"]
     )
 
@@ -45,7 +49,7 @@ class DeLonghiHeater(CoordinatorEntity[DeLonghiCoordinator], ClimateEntity):
     _attr_has_entity_name = True
     _attr_name = None
     _attr_translation_key = "heater"
-    _attr_fan_modes = [  # noqa: RUF012 - Home Assistant reads entity options from the class
+    _attr_fan_modes: list[str] | None = [  # noqa: RUF012 - Home Assistant reads entity options from the class
         "0",
         "20",
         "40",
@@ -56,7 +60,7 @@ class DeLonghiHeater(CoordinatorEntity[DeLonghiCoordinator], ClimateEntity):
     _attr_hvac_modes = [HVACMode.OFF, HVACMode.HEAT]  # noqa: RUF012
     _attr_max_temp = 28
     _attr_min_temp = 10
-    _attr_preset_modes = [  # noqa: RUF012 - Home Assistant reads entity options from the class
+    _attr_preset_modes: list[str] | None = [  # noqa: RUF012 - Home Assistant reads entity options from the class
         "day_mode",
         "night_mode",
         "antifrost",
@@ -75,9 +79,9 @@ class DeLonghiHeater(CoordinatorEntity[DeLonghiCoordinator], ClimateEntity):
     def hvac_mode(self) -> HVACMode | None:
         """Return current operation mode."""
         status = numeric_value(self.coordinator.data.get("device_status"))
-        if status == 1:
+        if status == self.coordinator.profile.status_on:
             return HVACMode.HEAT
-        if status == 2:
+        if status == self.coordinator.profile.status_off:
             return HVACMode.OFF
         return None
 
@@ -109,7 +113,9 @@ class DeLonghiHeater(CoordinatorEntity[DeLonghiCoordinator], ClimateEntity):
     @property
     def native_target_temperature(self) -> float | None:
         """Return the temperature we try to reach."""
-        return numeric_value(self.coordinator.data.get("temperature_setpoint"))
+        return numeric_value(
+            self.coordinator.data.get(self.coordinator.profile.setpoint_get)
+        )
 
     @property
     def fan_mode(self) -> str | None:
@@ -132,11 +138,15 @@ class DeLonghiHeater(CoordinatorEntity[DeLonghiCoordinator], ClimateEntity):
 
     async def async_turn_on(self) -> None:
         """Turn the entity on."""
-        await self.coordinator.async_set_property("set_status", 1)
+        profile = self.coordinator.profile
+        await self.coordinator.async_set_property(profile.status_set, profile.status_on)
 
     async def async_turn_off(self) -> None:
         """Turn the entity off."""
-        await self.coordinator.async_set_property("set_status", 2)
+        profile = self.coordinator.profile
+        await self.coordinator.async_set_property(
+            profile.status_set, profile.status_off
+        )
 
     async def async_set_preset_mode(self, preset_mode: str) -> None:
         """Set new target preset mode."""
@@ -171,4 +181,27 @@ class DeLonghiHeater(CoordinatorEntity[DeLonghiCoordinator], ClimateEntity):
             raise ServiceValidationError(
                 "Heater temperature must be 10-28 C in 0.5 C steps"
             )
-        await self.coordinator.async_set_property("temperature_setpoint", temperature)
+        profile = self.coordinator.profile
+        unit = profile.temperature_unit
+        if unit and numeric_value(self.coordinator.data.get(unit)) != 0:
+            raise ServiceValidationError(
+                "Set the heater to Celsius before changing the temperature"
+            )
+        await self.coordinator.async_set_property(profile.setpoint_set, temperature)
+
+
+class DeLonghiBasicHeater(DeLonghiHeater):
+    """Heater model without presets, power limit or heating telemetry."""
+
+    _attr_supported_features = (
+        ClimateEntityFeature.TARGET_TEMPERATURE
+        | ClimateEntityFeature.TURN_ON
+        | ClimateEntityFeature.TURN_OFF
+    )
+    _attr_fan_modes = None
+    _attr_preset_modes = None
+
+    @property
+    def hvac_action(self) -> HVACAction | None:
+        """This model reports no confirmed heating telemetry."""
+        return None

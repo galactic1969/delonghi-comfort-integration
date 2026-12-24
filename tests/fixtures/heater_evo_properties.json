@@ -1,0 +1,11 @@
+[
+  {"property": {"name": "device_status", "value": 1}},
+  {"property": {"name": "eco_enable", "value": 1}},
+  {"property": {"name": "key_lock", "value": 0}},
+  {"property": {"name": "lcd_brightness", "value": 100}},
+  {"property": {"name": "power_level", "value": 3}},
+  {"property": {"name": "resources", "value": 1}},
+  {"property": {"name": "room_temp", "value": 18.2}},
+  {"property": {"name": "temp_setpoint", "value": 18.0}},
+  {"property": {"name": "temp_unit", "value": 0}}
+]

@@ -65,19 +65,16 @@ class HeaterSwitch(CoordinatorEntity[DeLonghiCoordinator], SwitchEntity):
     @property
     def is_on(self) -> bool | None:
         """Return True if the switch is on."""
-        value = numeric_value(
-            self.coordinator.data.get(f"get_{self.entity_description.key}")
-        )
+        name = getattr(self.coordinator.profile, f"{self.entity_description.key}_get")
+        value = numeric_value(self.coordinator.data.get(name))
         return bool(value) if value in (0, 1) else None
 
     async def async_turn_on(self, **kwargs: Any) -> None:
         """Turn the switch on."""
-        await self.coordinator.async_set_property(
-            f"set_{self.entity_description.key}", 1
-        )
+        name = getattr(self.coordinator.profile, f"{self.entity_description.key}_set")
+        await self.coordinator.async_set_property(name, 1)
 
     async def async_turn_off(self, **kwargs: Any) -> None:
         """Turn the switch off."""
-        await self.coordinator.async_set_property(
-            f"set_{self.entity_description.key}", 0
-        )
+        name = getattr(self.coordinator.profile, f"{self.entity_description.key}_set")
+        await self.coordinator.async_set_property(name, 0)

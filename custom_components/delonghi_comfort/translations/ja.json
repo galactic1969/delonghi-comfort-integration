@@ -23,7 +23,7 @@
       "cannot_connect": "De'Longhi のサーバーに接続できませんでした。",
       "no_devices": "アカウントに登録されたデバイスがありません。",
       "unexpected_response": "De'Longhi から予期しない応答が返されました。インテグレーションの更新を確認してください。",
-      "unsupported_devices": "対応デバイスが見つかりません。現在は DL-heater のみ対応しています。"
+      "unsupported_devices": "対応デバイスが見つかりません。現在は DL-heater と DL-heaterEvo のみ対応しています。"
     },
     "abort": {
       "already_configured": "このアカウントは設定済みです。",

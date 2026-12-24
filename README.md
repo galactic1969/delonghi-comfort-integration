@@ -30,6 +30,10 @@ integration supports before installing it.
 
 ## Features and limitations
 
+- `DL-heaterEvo` (IDH15WIFI-AB) supports heat/off, target temperature, room
+  temperature, Eco mode, and child lock. Presets, power limit, and display
+  brightness are not supported. The target temperature can only be changed while
+  the heater uses Celsius.
 - Controls supported `DL-heater` devices: heat/off, target temperature from
   10–28 °C in 0.5 °C steps, presets, power limit, room temperature, display
   brightness, Eco mode, and child lock.
@@ -54,7 +58,7 @@ install it through Home Assistant's built-in **Marketplace**, add it as a custom
 repository:
 
 1. Open **Marketplace > Integrations** and choose **Custom repositories**.
-2. Add `https://github.com/sayurin/delonghi-comfort-integration` as an
+2. Add `https://github.com/galactic1969/delonghi-comfort-integration` as an
    **Integration**.
 3. Install **De'Longhi Comfort** and restart Home Assistant if prompted.
 4. Go to **Settings > Devices & services > Add integration**, select

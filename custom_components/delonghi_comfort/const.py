@@ -1,4 +1,7 @@
 # Constants for De'Longhi Comfort Integration
+
+from .models import MODEL_PROFILES
+
 DOMAIN = "delonghi_comfort"
 
 # Language mappings
@@ -92,4 +95,4 @@ DEFAULT_LANGUAGE = "en"
 # Update intervals
 SCAN_INTERVAL = 60  # seconds
 
-SUPPORTED_MODELS = frozenset({"DL-heater"})
+SUPPORTED_MODELS = frozenset(MODEL_PROFILES)

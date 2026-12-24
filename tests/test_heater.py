@@ -15,6 +15,7 @@ from custom_components.delonghi_comfort.coordinator import (
     indexed_value,
     numeric_value,
 )
+from custom_components.delonghi_comfort.models import MODEL_PROFILES
 from custom_components.delonghi_comfort.select import HeaterBrightness
 from custom_components.delonghi_comfort.sensor import HeaterTemperature
 from custom_components.delonghi_comfort.switch import HEATER_DESCRIPTIONS, HeaterSwitch
@@ -27,6 +28,7 @@ def heater(mocker):
     )
     coordinator = mocker.MagicMock()
     coordinator.dsn = "test-dsn"
+    coordinator.profile = MODEL_PROFILES["DL-heater"]
     coordinator.data = {
         item["property"]["name"]: item["property"]["value"] for item in properties
     }
