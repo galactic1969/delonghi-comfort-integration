@@ -31,8 +31,8 @@ integration supports before installing it.
 ## Features and limitations
 
 - `DL-heaterEvo` (IDH15WIFI-AB) supports heat/off, target temperature, room
-  temperature, Eco mode, and child lock. Presets, power limit, and display
-  brightness are not supported. The target temperature can only be changed while
+  temperature, Eco mode, child lock, and power level (300–1500 W in five steps).
+  Presets and display brightness are not supported. The target temperature can only be changed while
   the heater uses Celsius.
 - Controls supported `DL-heater` devices: heat/off, target temperature from
   10–28 °C in 0.5 °C steps, presets, power limit, room temperature, display

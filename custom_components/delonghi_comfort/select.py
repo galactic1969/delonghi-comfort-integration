@@ -25,6 +25,11 @@ async def async_setup_entry(
         for coordinator in data["heater_coordinators"]
         if coordinator.profile.extended_controls
     )
+    async_add_entities(
+        HeaterPowerLevel(coordinator=coordinator)
+        for coordinator in data["heater_coordinators"]
+        if coordinator.profile.power_options
+    )
 
 
 class HeaterBrightness(CoordinatorEntity[DeLonghiCoordinator], SelectEntity):
@@ -54,4 +59,32 @@ class HeaterBrightness(CoordinatorEntity[DeLonghiCoordinator], SelectEntity):
             raise ServiceValidationError("Unsupported heater brightness")
         await self.coordinator.async_set_property(
             "set_brightness", self.options.index(option) + 1
+        )
+
+
+class HeaterPowerLevel(CoordinatorEntity[DeLonghiCoordinator], SelectEntity):
+    """Power limit of a heater that reports it as a level."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "power_level"
+
+    def __init__(self, coordinator: DeLonghiCoordinator) -> None:
+        """Initialize the select entity."""
+        super().__init__(coordinator)
+        self._attr_unique_id = f"delonghi_heater_{coordinator.dsn}_power_level"
+        self._attr_device_info = coordinator.get_device_info()
+        self._attr_options = list(coordinator.profile.power_options)
+
+    @property
+    def current_option(self) -> str | None:
+        """Return the current option."""
+        name = self.coordinator.profile.power_get
+        return indexed_value(self.coordinator.data.get(name), self.options, 1)
+
+    async def async_select_option(self, option: str) -> None:
+        """Select an option."""
+        if option not in self.options:
+            raise ServiceValidationError("Unsupported heater power level")
+        await self.coordinator.async_set_property(
+            self.coordinator.profile.power_set, self.options.index(option) + 1
         )

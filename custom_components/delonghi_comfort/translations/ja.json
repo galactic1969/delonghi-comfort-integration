@@ -78,6 +78,9 @@
     "select": {
       "brightness": {
         "name": "ディスプレイの明るさ"
+      },
+      "power_level": {
+        "name": "電力レベル"
       }
     },
     "switch": {

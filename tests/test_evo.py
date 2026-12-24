@@ -114,8 +114,11 @@ async def test_brightness_exists_only_for_original_heater(mocker):
     original = make_coordinator(mocker, "DL-heater")
     evo = make_coordinator(mocker)
 
-    [brightness] = await entities_for(mocker, select, original, evo)
+    brightness, power = await entities_for(mocker, select, original, evo)
     assert brightness.coordinator is original
+    assert brightness.translation_key == "brightness"
+    assert power.coordinator is evo
+    assert power.translation_key == "power_level"
 
 
 def test_coordinator_picks_profile_from_oem_model(mocker):
@@ -167,4 +170,32 @@ async def test_evo_config_entry_loads_in_home_assistant(
             platform, DOMAIN, f"delonghi_heater_evo{suffix}"
         )
         assert hass.states.get(entity_id) is not None
-    assert not hass.states.async_entity_ids("select")
+    entity_id = entity_registry.async_get_entity_id(
+        "select", DOMAIN, "delonghi_heater_evo_power_level"
+    )
+    assert hass.states.get(entity_id).state == "900 W"
+    assert len(hass.states.async_entity_ids("select")) == 1
+
+
+async def test_evo_power_level_maps_one_to_five_onto_watts(mocker):
+    coordinator = make_coordinator(mocker)
+    [power] = await entities_for(mocker, select, coordinator)
+
+    assert power.options == ["300 W", "600 W", "900 W", "1200 W", "1500 W"]
+    for value, option in enumerate(power.options, start=1):
+        coordinator.data["power_level"] = value
+        assert power.current_option == option
+        await power.async_select_option(option)
+        coordinator.async_set_property.assert_awaited_with("set_power_level", value)
+    for unknown in (0, 6, None, True):
+        coordinator.data["power_level"] = unknown
+        assert power.current_option is None
+
+
+async def test_evo_power_level_rejects_unknown_option(mocker):
+    coordinator = make_coordinator(mocker)
+    [power] = await entities_for(mocker, select, coordinator)
+
+    with pytest.raises(ServiceValidationError):
+        await power.async_select_option("2000 W")
+    coordinator.async_set_property.assert_not_awaited()

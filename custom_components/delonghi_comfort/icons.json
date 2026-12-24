@@ -24,6 +24,11 @@
           }
         }
       }
+    },
+    "select": {
+      "power_level": {
+        "default": "mdi:flash"
+      }
     }
   }
 }

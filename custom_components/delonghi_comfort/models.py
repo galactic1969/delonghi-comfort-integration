@@ -18,6 +18,10 @@ class ModelProfile:
     lock_set: str
     # Presets, power limit, heating action and brightness.
     extended_controls: bool
+    # Select entity for a power limit reported as 1..len(power_options).
+    power_get: str = ""
+    power_set: str = ""
+    power_options: tuple[str, ...] = ()
     # Set when the setpoint may only be written while this property reads Celsius.
     temperature_unit: str | None = None
 
@@ -47,5 +51,8 @@ MODEL_PROFILES = {
         lock_set="set_key_lock",
         extended_controls=False,
         temperature_unit="temp_unit",
+        power_get="power_level",
+        power_set="set_power_level",
+        power_options=("300 W", "600 W", "900 W", "1200 W", "1500 W"),
     ),
 }
